@@ -159,6 +159,8 @@ while True:
     if time.ticks_diff(now, last_health_report) > HEALTH_INTERVAL:
         last_health_report = now
         import gc
+import utils.transport
+import utils.session
         safe_publish(topic_health, json.dumps({
             "status": "online",
             "ip": sta_if.ifconfig()[0],
